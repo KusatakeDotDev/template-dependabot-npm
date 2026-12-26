@@ -9,6 +9,19 @@ updates:
       interval: "weekly"
     cooldown:
       default-days: 3
+    # マイナーとパッチは1つの PR にまとめる。
+    groups:
+      npm-minor-and-patch:
+        patterns:
+          - "*"
+        update-types:
+          - "minor"
+          - "patch"
+    # メジャー更新の PR は作らない。セキュリティ更新はこの指定の対象外で、メジャーでも届く。
+    ignore:
+      - dependency-name: "*"
+        update-types:
+          - "version-update:semver-major"
 
   - package-ecosystem: "github-actions"
     directory: "/"
