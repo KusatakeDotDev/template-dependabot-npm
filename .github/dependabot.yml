@@ -9,6 +9,25 @@ updates:
       interval: "weekly"
     cooldown:
       default-days: 3
+    # マイナーとパッチは1つの PR にまとめる。
+    # まとめずに個別の PR で受け取りたいパッケージは、exclude-patterns に入れる。
+    groups:
+      npm-minor-and-patch:
+        patterns:
+          - "*"
+        # exclude-patterns:
+        #   - "package-name"
+        #   - "@scope/*"
+        update-types:
+          - "minor"
+          - "patch"
+    # メジャー更新の PR は作らない。セキュリティ更新はこの指定の対象外で、メジャーでも届く。
+    # マイナーとパッチも含めて更新を止めたいパッケージは、ignore に dependency-name だけを書いて追加する。
+    ignore:
+      - dependency-name: "*"
+        update-types:
+          - "version-update:semver-major"
+      # - dependency-name: "package-name"
 
   - package-ecosystem: "github-actions"
     directory: "/"
