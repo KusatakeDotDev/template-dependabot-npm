@@ -1,0 +1,3 @@
+# 公開から3日（4320分）経っていないバージョンは、間接依存も含めて取り込まない。
+# 日数を変えるときは .github/dependabot.yml の cooldown.default-days も揃える。
+minimumReleaseAge: 4320
