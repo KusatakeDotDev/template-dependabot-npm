@@ -1,6 +1,5 @@
-# .github/workflows/actions.lock がワークフローとずれているとき、
-# またはロックした pin を上流で検証できないときに失敗する。
-# uses: を変更したら `gh actions-lock` を実行し、actions.lock も一緒にコミットする。
+# After changing `uses:`, run `gh actions-lock` and commit actions.lock.
+# https://docs.github.com/en/actions/how-tos/secure-your-work/lock-workflow-dependencies
 
 name: verify-lockfile
 
