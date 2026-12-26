@@ -1,9 +1,18 @@
+# cooldown は公開から3日。npm 側は pnpm-workspace.yaml の minimumReleaseAge と揃える。
 # gh-actions-lock も下の cooldown.default-days を読み、公開直後のリリースかどうかの判定に使う。
 version: 2
 updates:
+  # pnpm も package-ecosystem は "npm" を指定する。
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 3
+
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
       interval: "weekly"
     cooldown:
-      default-days: 7
+      default-days: 3
