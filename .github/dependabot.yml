@@ -1,0 +1,9 @@
+# gh-actions-lock も下の cooldown.default-days を読み、公開直後のリリースかどうかの判定に使う。
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 7
